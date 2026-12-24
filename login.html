@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login and Signup</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300&display=swap");
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Quicksand", sans-serif;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #111;
+            width: 100%;
+            overflow: hidden;
+        }
+        .ring {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .ring i {
+            position: absolute;
+            inset: 0;
+            border: 2px solid #fff;
+            transition: 0.5s;
+        }
+        .ring i:nth-child(1) {
+            border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+            animation: animate 6s linear infinite;
+        }
+        .ring i:nth-child(2) {
+            border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+            animation: animate 4s linear infinite;
+        }
+        .ring i:nth-child(3) {
+            border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+            animation: animate2 10s linear infinite;
+        }
+        .ring:hover i {
+            border: 6px solid var(--clr);
+            filter: drop-shadow(0 0 20px var(--clr));
+        }
+        @keyframes animate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        @keyframes animate2 {
+            0% {
+                transform: rotate(360deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+        .container {
+            position: absolute;
+            width: 300px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .container h2 {
+            font-size: 2em;
+            color: #fff;
+        }
+        .container .inputBx {
+            position: relative;
+            width: 100%;
+        }
+        .container .inputBx input {
+            position: relative;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: 2px solid #fff;
+            border-radius: 40px;
+            font-size: 1.2em;
+            color: #fff;
+            box-shadow: none;
+            outline: none;
+        }
+        .container .inputBx .side-by-side {
+            display: flex;
+            gap: 10px;
+        }
+        .container .inputBx .side-by-side input {
+            flex: 1;
+            padding: 12px 20px;
+        }
+        .container .inputBx input[type="submit"] {
+            width: 100%;
+            background: #0078ff;
+            background: linear-gradient(65deg, deeppink, coral);
+            border: none;
+            cursor: pointer;
+        }
+        .container .inputBx input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+        }
+        .container .links {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .container .links a {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .error {
+        border-color: #ff4444 !important;
+        }   
+
+        .error-message {
+        color: #ff4444;
+        font-size: 0.8em;
+        margin-top: 5px;
+        }
+
+        .input-wrapper {
+        position: relative;
+        margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="ring">
+        <i style="--clr:#e372b4;"></i>
+        <i style="--clr:#db2260;"></i>
+        <i style="--clr:#dd44ff;"></i>
+        <div class="container">
+            <h2 id="form-title">Login</h2>
+            <form id="auth-form">
+                <div class="inputBx">
+                    <input type="text" placeholder="Username" name="username" required><br><br>
+                </div>
+                <div class="inputBx">
+                    <input type="email" placeholder="Email" name="email" required><br><br>
+                </div>
+                <div class="inputBx" id="signup-extra" style="display: none;">
+                    <div class="side-by-side">
+                        <input type="password" placeholder="Confirm Password" name="confirmPassword" required>
+                        <input type="password" placeholder="password" name="password" required>
+                    </div><br> 
+                </div>
+                <div class="inputBx">
+                    <input type="submit" value="Login" id="submit-button"><br><br>
+                </div>
+                <div class="links">
+                    <a href="#" id="toggle-link">Signup</a>
+                    <a href="#">Forget Password</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const toggleLink = document.getElementById("toggle-link");
+        const formTitle = document.getElementById("form-title");
+        const submitButton = document.getElementById("submit-button");
+        const signupExtra = document.getElementById("signup-extra");
+        const authForm = document.getElementById("auth-form");
+
+        let isLogin = true;
+
+        toggleLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            isLogin = !isLogin;
+            formTitle.textContent = isLogin ? "Login" : "Signup";
+            submitButton.value = isLogin ? "Login" : "Sign up";
+            signupExtra.style.display = isLogin ? "none" : "block";
+            toggleLink.textContent = isLogin ? "Signup" : "Login";
+            
+            // Reset form and validation states
+            authForm.reset();
+            resetValidation();
+        });
+
+        function validateForm(userData) {
+            if (!userData.username || userData.username.length < 3) {
+                throw new Error('Username must be at least 3 characters long');
+            }
+            if (!userData.password || userData.password.length < 6) {
+                throw new Error('Password must be at least 6 characters long');
+            }
+            if (!isLogin) {
+                if (userData.password !== userData.confirmPassword) {
+                    throw new Error('Passwords do not match');
+                }
+                if (!isValidEmail(userData.email)) {
+                    throw new Error('Please enter a valid email address');
+                }
+                if (!isValidPhone(userData.phone)) {
+                    throw new Error('Please enter a valid phone number');
+                }
+            }
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidPhone(phone) {
+            return /^\+?[\d\s-]{10,}$/.test(phone);
+        }
+
+        function resetValidation() {
+            document.querySelectorAll('.error-message').forEach(el => el.remove());
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+        }
+
+        authForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            resetValidation();
+
+            try {
+                const formData = new FormData(authForm);
+                const userData = Object.fromEntries(formData.entries());
+                
+                // Validate form data
+                validateForm(userData);
+
+                if (isLogin) {
+                    // Handle login
+                    const users = JSON.parse(localStorage.getItem("users") || "[]");
+                    const user = users.find(u => u.username === userData.username && u.password === userData.password);
+                    
+                    if (user) {
+                        localStorage.setItem("currentUser", JSON.stringify(user));
+                        alert("Login successful!");
+                        
+                        // Check for redirect URL in query parameters
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const redirectUrl = urlParams.get('redirect');
+                        
+                        // Redirect to trading page or specified redirect URL
+                        window.location.href = redirectUrl || 'trading.html';
+                        return;
+                    } else {
+                        throw new Error("Invalid username or password");
+                    }
+                } else {
+                    // Handle signup
+                    const users = JSON.parse(localStorage.getItem("users") || "[]");
+                    
+                    if (users.some(u => u.username === userData.username)) {
+                        throw new Error("Username already exists");
+                    }
+
+                    const newUser = {
+                        username: userData.username,
+                        password: userData.password,
+                        email: userData.email,
+                        phone: userData.phone
+                    };
+
+                    users.push(newUser);
+                    localStorage.setItem("users", JSON.stringify(users));
+                    alert("Signup successful! Please login.");
+                    
+                    // Switch to login form
+                    isLogin = true;
+                    formTitle.textContent = "Login";
+                    submitButton.value = "Login";
+                    signupExtra.style.display = "none";
+                    toggleLink.textContent = "Signup";
+                    authForm.reset();
+                }
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+
+        // Add a check for logged-in user on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = localStorage.getItem("currentUser");
+            if (currentUser) {
+                window.location.replace("trading.html");
+            }
+        });
+    </script>
+</body>
+</html>
