@@ -50,3 +50,13 @@ updates depend on Yahoo Finance.
 - The newsletter form is a UI demo and does not save messages.
 - The Flask backend must be running for stock data to load.
 - This project is for learning and analysis, not investment advice.
+
+### 5 . Screenshorts
+
+### Dashboard
+<img width="1889" height="887" alt="image" src="https://github.com/user-attachments/assets/b83667ae-36d5-47a6-8a97-c688d581719f" />
+
+
+### Stock Comparison
+<img width="1885" height="914" alt="image" src="https://github.com/user-attachments/assets/cace43ac-15ef-43a7-9c49-05f87b6333ce" />
+
